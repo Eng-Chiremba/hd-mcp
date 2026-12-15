@@ -5,7 +5,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "arduino" / "HDMCP"
-OUTPUT = ROOT / "dist" / "HDMCP-0.1.0.zip"
+OUTPUT = ROOT / "dist" / "HDMCP-0.1.1.zip"
 
 
 def main():

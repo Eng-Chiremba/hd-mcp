@@ -6,7 +6,7 @@ line length does. Host sends one request at a time per connection. No unsolicite
 
 ```json
 {"id":1,"cmd":"hello"}
-{"id":1,"ok":true,"data":{"protocol":1,"board":"arduino-uno","firmware":"0.1.0","simulated":false,"adc_max":1023,"output_pins":[3,5,6,9,10,11],"analog_pins":[14,15,16,17,18,19]}}
+{"id":1,"ok":true,"data":{"protocol":1,"board":"arduino-uno","firmware":"0.1.1","simulated":false,"adc_max":1023,"output_pins":[3,5,6,9,10,11],"analog_pins":[14,15,16,17,18,19]}}
 {"id":2,"cmd":"motor","duty":0.1,"duration_ms":250}
 {"id":2,"ok":false,"error":"Arm board before writing outputs"}
 ```

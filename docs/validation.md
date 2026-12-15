@@ -1,11 +1,11 @@
 # Validation record — 2026-12-15
 
-HD MCP 0.1.0, developed by Chessmore Chiremba. Verification covers the MCP server, companion library,
+HD MCP 0.1.1, developed by Chessmore Chiremba. Verification covers the MCP server, companion library,
 firmware builds, compiled Uno execution and live serial sessions.
 
 ## Host software
 
-**54 tests pass** on Windows / Python 3.11.9 / FastMCP 3.4.15. Ruff and dependency consistency
+**54 tests pass** on Windows / Python 3.11.9 and 3.13.2 / FastMCP 3.4.15. Ruff and dependency consistency
 checks pass. A Python wheel, source distribution and Arduino IDE library ZIP build successfully.
 Tests exercise real MCP tool discovery/calls and a stdio subprocess; fragmented and oversized
 serial frames; strict response IDs; no automatic motion replay; output bounds and non-finite

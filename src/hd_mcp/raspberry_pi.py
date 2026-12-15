@@ -84,7 +84,7 @@ class RaspberryPiTransport:
                 return {
                     "protocol": 1,
                     "board": "raspberry-pi-linux",
-                    "firmware": "host-adapter-0.1.0",
+                    "firmware": "host-adapter-0.1.1",
                     "output_pins": self.PINS,
                     "analog_pins": [],
                     "adc_max": 1,

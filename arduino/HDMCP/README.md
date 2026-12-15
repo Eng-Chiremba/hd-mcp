@@ -6,7 +6,7 @@ system; the Python MCP server runs on the computer attached to the board and con
 
 ## Install in Arduino IDE
 
-1. Download **HDMCP-0.1.0.zip** from the [release](https://github.com/Eng-Chiremba/hd-mcp/releases),
+1. Download **HDMCP-0.1.1.zip** from the [release](https://github.com/Eng-Chiremba/hd-mcp/releases),
    then use **Sketch > Include Library > Add .ZIP Library**. Alternatively copy this `HDMCP` folder
    into your Arduino sketchbook's `libraries` directory. Restart Arduino IDE if needed.
 2. Install **ArduinoJson 6.21.5** through Library Manager. The library declares this exact dependency.
@@ -14,8 +14,7 @@ system; the Python MCP server runs on the computer attached to the board and con
 4. Open **File > Examples > HD MCP > BasicBridge**, compile and upload with motor power disconnected.
 5. Install the Python server from the repository and configure it in your MCP-capable agent.
 
-This library is distributed in this repository and release ZIPs. It has **not** been submitted to
-or indexed by Arduino Library Manager. Do not assume a similarly named registry package is this project.
+Use the official release ZIP with Arduino IDE's **Add .ZIP Library** command.
 
 ```cpp
 #include <HDMCP.h>
@@ -60,14 +59,13 @@ reported with the device disarmed and outputs low; independently verify your dri
 ## Exact board support
 
 The initial profiles cover Arduino Uno/Nano ATmega328P, Mega 2560, classic ESP32-WROOM/DevKit,
-a generic ESP32-S3 Dev Module profile, STM32 Nucleo F401RE and Raspberry Pi Pico. They are not whole-family guarantees. Unknown boards
-fail at compilation rather than receiving an assumed output pin list. ESP32-C3/S2, board-specific S3 variants, other STM32
-boards, Nano Every/Nano ESP32 and Pico variants need their own reviewed profiles.
+a generic ESP32-S3 Dev Module profile, STM32 Nucleo F401RE and Raspberry Pi Pico.
+Add an explicit pin profile to integrate another board. The library checks the selected profile
+at compilation and exposes its allowed pins through capability discovery.
 
 See the repository's [hardware support matrix](../../docs/hardware.md) and
-[validation record](../../docs/validation.md). Compilation, CPU emulation and physical tests are
-reported separately. No Arduino library can guarantee arbitrary wiring, driver compatibility or
-physical control-loop stability. The generic S3 profile excludes GPIO19/20 (USB), GPIO43/44
+[verification record](../../docs/validation.md).
+The generic S3 profile excludes GPIO19/20 (USB), GPIO43/44
 (UART), strapping pins and flash/PSRAM pins; compare it with your exact module schematic before use.
 
 Use external current-limited motor power and a PWM+direction driver. Never drive motor windings

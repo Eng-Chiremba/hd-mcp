@@ -186,7 +186,7 @@ void handle() {
   const char *cmd = doc[F("cmd")];
   if (!strcmp_P(cmd, PSTR("hello"))) {
     JsonObject data = reply();
-    data[F("protocol")] = 1; data[F("firmware")] = F("0.1.0"); data[F("board")] = BOARD;
+    data[F("protocol")] = 1; data[F("firmware")] = F("0.1.1"); data[F("board")] = BOARD;
     data[F("simulated")] = false; data[F("adc_max")] = ADC_MAX;
     JsonArray outputs = data.createNestedArray(F("output_pins"));
     for (uint8_t p : OUTPUTS) outputs.add(p);

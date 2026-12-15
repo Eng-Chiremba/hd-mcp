@@ -58,7 +58,7 @@ class SimulatedTransport:
                 "protocol": 1,
                 "board": "simulated-uno",
                 "simulated": True,
-                "firmware": "0.1.0",
+                "firmware": "0.1.1",
                 "adc_max": 1023,
                 "output_pins": [3, 5, 6, 9, 10, 11],
                 "analog_pins": [14, 15, 16, 17, 18, 19],

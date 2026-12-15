@@ -9,7 +9,7 @@ the microcontroller. Created and maintained by **[Chessmore Chiremba (Eng-Chirem
 [![CI](https://github.com/Eng-Chiremba/hd-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Eng-Chiremba/hd-mcp/actions)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](pyproject.toml)
 
-**Version 0.1.0 · experimental.** Hardware support is capability-based, not a promise that every
+**Version 0.1.1 · experimental.** Hardware support is capability-based, not a promise that every
 board or industrial controller works unchanged. See the [support matrix](docs/hardware.md) and
 [validation report](docs/validation.md). Simulation is labeled in every tool response.
 
@@ -102,7 +102,7 @@ a short lease, then issue a bounded run. Start with a low duty limit and tiny ga
 
 ### Arduino IDE library (minimal sketch)
 
-Download **HDMCP-0.1.0.zip** from the [GitHub release](https://github.com/Eng-Chiremba/hd-mcp/releases).
+Download **HDMCP-0.1.1.zip** from the [GitHub release](https://github.com/Eng-Chiremba/hd-mcp/releases).
 In Arduino IDE choose **Sketch → Include Library → Add .ZIP Library**, select that ZIP, and install
 **ArduinoJson 6.21.5** from Library Manager if prompted. Choose your exact supported board, open
 **File → Examples → HD MCP → BasicBridge**, select its port, and upload. The sketch is simply:
