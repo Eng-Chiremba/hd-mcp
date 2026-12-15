@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use HD MCP in your work, please cite this repository."
+type: software
+title: "HD MCP: AI Agent Integration for Embedded Systems and Electronics"
+authors:
+  - family-names: Chiremba
+    given-names: Chessmore
+    website: "https://github.com/Eng-Chiremba"
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/Eng-Chiremba/hd-mcp"
+url: "https://github.com/Eng-Chiremba/hd-mcp"
+keywords:
+  - Model Context Protocol
+  - embedded systems
+  - Arduino
+  - ESP32
+  - STM32
+  - Raspberry Pi
+  - robotics
+  - PID

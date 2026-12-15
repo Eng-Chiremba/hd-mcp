@@ -1,0 +1,21 @@
+name: Hardware support request
+description: Propose a new board, bus or industrial adapter
+body:
+  - type: input
+    id: hardware
+    attributes:
+      label: Exact hardware and revision
+    validations:
+      required: true
+  - type: textarea
+    id: interface
+    attributes:
+      label: Interface and documentation
+      description: Link public vendor docs and describe voltage, pins, driver and feedback signals.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Test setup and cutoff behavior
+      description: Describe independent stop/interlock, lease enforcement and hardware access for testing.

@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible HD MCP problem
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Exact setup
+      description: Board/revision, OS, Python, firmware profile and HD MCP version. Omit secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and observed behavior
+      description: Include expected behavior and whether this was simulated or physically tested.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant sanitized logs
+      render: text

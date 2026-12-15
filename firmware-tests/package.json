@@ -1,0 +1,8 @@
+{
+  "name": "hd-mcp-firmware-tests",
+  "private": true,
+  "scripts": { "test": "node firmware.test.cjs" },
+  "devDependencies": {
+    "avr8js": "0.21.1"
+  }
+}
