@@ -5,7 +5,7 @@ and physical testing establish different things. No test here establishes indust
 
 ## Host software
 
-**53 tests pass** on Windows / Python 3.11.9 / FastMCP 3.4.15. Ruff and dependency consistency
+**54 tests pass** on Windows / Python 3.11.9 / FastMCP 3.4.15. Ruff and dependency consistency
 checks pass. A Python wheel, source distribution and Arduino IDE library ZIP build successfully.
 Tests exercise real MCP tool discovery/calls and a stdio subprocess; fragmented and oversized
 serial frames; strict response IDs; no automatic motion replay; output bounds and non-finite
@@ -40,8 +40,12 @@ at 115200 baud; opening at 9600 then switching on the open handle enabled commun
 COM14 enumerates as FT232R USB UART. ROM queries confirmed ESP32-S3 QFN56 revision v0.2, 16 MB
 quad flash and 8 MB embedded PSRAM, consistent with N16R8. Reconnecting cleared an FTDI I/O stall.
 No driver installation was required. Stub-based backup reads failed integrity checks, so the
-conservative ROM reader is used before any application flash writes. Firmware and protocol test
-results will be added after verification. USB bridge identity alone was not used to identify the MCU.
+conservative ROM reader backed up the first 1 MiB, covering every sector touched by the new
+application/bootloader/partition image. Its MD5 matched the checksum calculated by the device.
+All flash writes then passed device verification through the ROM loader at 115200 baud.
+The live MCP/serial test passed capability discovery, raw 12-bit ADC read, 100 ms lease expiry,
+stop latch, reset staying disarmed and disconnect cleanup. The board was left disarmed.
+No motor, GPIO-high or I2C writes were issued. USB identity alone was not used to identify the MCU.
 
 ## Board build matrix
 
@@ -49,12 +53,16 @@ results will be added after verification. USB bridge identity alone was not used
 | --- | --- | --- |
 | Uno | Passed | MCP/serial smoke test passed; no external actuator |
 | Nano ATmega328P | Passed | Not physically tested |
-| Mega2560 | Passed before library extraction; final check pending | Not physically tested |
+| Mega2560 | Passed | Not physically tested |
 | Classic ESP32 | Passed | Not physically tested |
-| Generic ESP32-S3 | Toolchain installation/build in progress | Chip identified; protocol pending |
-| STM32 Nucleo F401RE | Dependencies installed; build pending | Not physically tested |
-| Raspberry Pi Pico | Dependencies installed; build pending | Not physically tested |
+| Generic ESP32-S3 | Passed | MCP/serial smoke test passed; no external actuator |
+| STM32 Nucleo F401RE | Passed | Not physically tested |
+| Raspberry Pi Pico | Passed | Not physically tested |
 | Raspberry Pi Linux | Mock GPIO tests pass | No physical Pi tested |
+
+The seven firmware profiles compiled on the local Windows host. The GitHub Actions workflow is
+configured, but GitHub refused to start hosted jobs because the account is locked due to a billing
+issue. There is no hosted CI success claim for this release.
 
 ESP32 Arduino core3 PWM compatibility code is included but not yet separately compiled. Core2
 is the pinned PlatformIO validation target. All sketches must call HDMCP.update() frequently;

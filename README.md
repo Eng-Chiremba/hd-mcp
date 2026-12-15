@@ -179,6 +179,13 @@ HD MCP opens **no network listener**. A cloud agent needs a secured gateway runn
 hardware; it cannot directly access a USB port on your PC. Do not publish an unauthenticated
 MCP-to-serial service. See [security model](SECURITY.md) before adding remote transport.
 
+## Validation status
+
+54 local tests pass. All seven MCU profiles compile. Real Arduino ATmega328P and ESP32-S3
+boards pass MCP/serial, ADC, lease-expiry and stop-latch smoke tests. Physical motor/PID
+behavior is unverified. GitHub-hosted CI is currently blocked by an account billing lock;
+see the detailed [validation record](docs/validation.md).
+
 ## Developer documentation
 
 - [Wire protocol and extension contract](docs/protocol.md)

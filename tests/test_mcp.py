@@ -57,3 +57,24 @@ async def test_stdio_subprocess_protocol():
         assert result.data[0]["port"] == "sim://uno"
         result = await client.call_tool("connect_device", {"port": "sim://uno"})
         assert result.data["protocol"] == 1
+
+
+async def test_mcp_rejects_boolean_duty_and_string_lease():
+    async with Client(create_server(Bridge(simulate=True))) as client:
+        await client.call_tool("connect_device", {"port": "sim://uno"})
+        await client.call_tool(
+            "configure_motor",
+            {
+                "device": "sim://uno",
+                "pwm_pin": 3,
+                "direction_pin": 5,
+                "max_duty": 1.0,
+            },
+        )
+        with pytest.raises(ToolError):
+            await client.call_tool("arm_device", {"device": "sim://uno", "lease_ms": "1000"})
+        await client.call_tool("arm_device", {"device": "sim://uno", "lease_ms": 1000})
+        with pytest.raises(ToolError):
+            await client.call_tool("run_motor", {"device": "sim://uno", "duty": True})
+        status = (await client.call_tool("device_status", {"device": "sim://uno"})).data
+        assert status["duty"] == 0

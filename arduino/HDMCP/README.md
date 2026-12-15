@@ -6,8 +6,9 @@ system; the Python MCP server runs on the computer attached to the board and con
 
 ## Install in Arduino IDE
 
-1. Download the repository. Create a ZIP whose root folder is `HDMCP` from `arduino/HDMCP`, or copy
-   that folder to your Arduino sketchbook's `libraries` directory. Restart Arduino IDE if needed.
+1. Download **HDMCP-0.1.0.zip** from the [release](https://github.com/Eng-Chiremba/hd-mcp/releases),
+   then use **Sketch > Include Library > Add .ZIP Library**. Alternatively copy this `HDMCP` folder
+   into your Arduino sketchbook's `libraries` directory. Restart Arduino IDE if needed.
 2. Install **ArduinoJson 6.21.5** through Library Manager. The library declares this exact dependency.
 3. Install the core for your exact supported board and select its board and port.
 4. Open **File > Examples > HD MCP > BasicBridge**, compile and upload with motor power disconnected.

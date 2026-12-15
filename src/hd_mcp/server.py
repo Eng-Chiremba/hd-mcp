@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 from typing import Any
 
 from fastmcp import FastMCP
+from pydantic import StrictFloat, StrictInt
 
 from .bridge import Bridge, integer, number
 
@@ -56,7 +57,7 @@ def create_server(bridge: Bridge) -> FastMCP:
         return bridge.call(device, "status")
 
     @mcp.tool()
-    def arm_device(device: str, lease_ms: int = 1000) -> dict[str, Any]:
+    def arm_device(device: str, lease_ms: StrictInt = 1000) -> dict[str, Any]:
         """Permit outputs for 100..5000 ms. Explicit renewal required; no background heartbeat."""
         return bridge.call(device, "arm", lease_ms=integer(lease_ms, 100, 5000, "lease_ms"))
 
@@ -81,17 +82,17 @@ def create_server(bridge: Bridge) -> FastMCP:
         return bridge.call(device, "stop")
 
     @mcp.tool()
-    def read_analog(device: str, pin: int) -> dict[str, Any]:
+    def read_analog(device: str, pin: StrictInt) -> dict[str, Any]:
         """Read a supported analog input as raw ADC counts; does not convert to volts."""
         return bridge.call(device, "analog_read", pin=bridge.pin(device, pin, "analog_pins"))
 
     @mcp.tool()
-    def read_digital(device: str, pin: int) -> dict[str, Any]:
+    def read_digital(device: str, pin: StrictInt) -> dict[str, Any]:
         """Read the current logic level of an allowed output pin without changing its mode."""
         return bridge.call(device, "digital_read", pin=bridge.pin(device, pin, "output_pins"))
 
     @mcp.tool()
-    def write_digital(device: str, pin: int, value: int) -> dict[str, Any]:
+    def write_digital(device: str, pin: StrictInt, value: StrictInt) -> dict[str, Any]:
         """Set an allowed GPIO output to 0/1 while armed. Motor pins are reserved."""
         return bridge.call(
             device,
@@ -102,13 +103,13 @@ def create_server(bridge: Bridge) -> FastMCP:
 
     @mcp.tool()
     def configure_motor(
-        device: str, pwm_pin: int, direction_pin: int, max_duty: float = 0.5
+        device: str, pwm_pin: StrictInt, direction_pin: StrictInt, max_duty: StrictFloat = 0.5
     ) -> dict[str, Any]:
         """Configure one PWM+direction motor driver while disarmed. Requires external driver."""
         return bridge.configure_motor(device, pwm_pin, direction_pin, max_duty)
 
     @mcp.tool()
-    def run_motor(device: str, duty: float, duration_ms: int = 250) -> dict[str, Any]:
+    def run_motor(device: str, duty: StrictFloat, duration_ms: StrictInt = 250) -> dict[str, Any]:
         """Run signed duty -1..1 for 10..2000 ms, limited by configured duty and arming lease."""
         return bridge.call(
             device,
@@ -120,12 +121,12 @@ def create_server(bridge: Bridge) -> FastMCP:
     @mcp.tool()
     def configure_pid(
         device: str,
-        sensor_pin: int,
-        setpoint: float,
-        kp: float,
-        ki: float = 0.0,
-        kd: float = 0.0,
-        sample_ms: int = 20,
+        sensor_pin: StrictInt,
+        setpoint: StrictFloat,
+        kp: StrictFloat,
+        ki: StrictFloat = 0.0,
+        kd: StrictFloat = 0.0,
+        sample_ms: StrictInt = 20,
     ) -> dict[str, Any]:
         """Configure onboard analog-feedback PID while disarmed. Setpoint is raw ADC counts.
 
@@ -135,7 +136,7 @@ def create_server(bridge: Bridge) -> FastMCP:
         return bridge.configure_pid(device, sensor_pin, setpoint, kp, ki, kd, sample_ms)
 
     @mcp.tool()
-    def start_pid(device: str, duration_ms: int = 1000) -> dict[str, Any]:
+    def start_pid(device: str, duration_ms: StrictInt = 1000) -> dict[str, Any]:
         """Run configured onboard PID for 10..2000 ms, bounded by the arming lease."""
         return bridge.call(
             device, "pid_start", duration_ms=integer(duration_ms, 10, 2000, "duration_ms")
@@ -147,7 +148,9 @@ def create_server(bridge: Bridge) -> FastMCP:
         return bridge.call(device, "i2c_scan")
 
     @mcp.tool()
-    def read_i2c(device: str, address: int, register: int, length: int = 1) -> dict[str, Any]:
+    def read_i2c(
+        device: str, address: StrictInt, register: StrictInt, length: StrictInt = 1
+    ) -> dict[str, Any]:
         """Read up to 16 I2C bytes after writing an 8-bit register pointer; read may have effects."""
         return bridge.call(
             device,
@@ -158,7 +161,9 @@ def create_server(bridge: Bridge) -> FastMCP:
         )
 
     @mcp.tool()
-    def write_i2c(device: str, address: int, register: int, data: list[int]) -> dict[str, Any]:
+    def write_i2c(
+        device: str, address: StrictInt, register: StrictInt, data: list[StrictInt]
+    ) -> dict[str, Any]:
         """Write up to 16 register bytes while armed. External I2C device state is NOT reset on stop."""
         if not 1 <= len(data) <= 16:
             raise ValueError("data must contain 1..16 bytes")
