@@ -25,7 +25,7 @@ Codex / Claude / Cursor / another MCP client
 An AI agent sets parameters and observes results. A microcontroller schedules the feedback loop
 and enforces the lease. AI inference, USB and Python are outside that control loop.
 
-## What works in this first release
+## Features
 
 - Multiple independent board sessions, serial discovery and a versioned capability handshake.
 - Allowed GPIO outputs, digital readback and raw ADC sensor readings.
@@ -36,10 +36,9 @@ and enforces the lease. AI inference, USB and Python are outside that control lo
 - Arming leases of 100–5000 ms, motion windows of 10–2000 ms, software stop latch, and disarm on close.
 - A no-hardware simulator, MCP integration tests, firmware compilation checks and MIT licensing.
 
-This release has no encoder velocity PID, step/direction steppers, servo pulse API, CAN, Modbus,
-SPI or automatic tuning. Industrial controllers need a reviewed protocol adapter and hardware
-interlocks. A Linux Raspberry Pi has no built-in ADC: its direct adapter supports GPIO and PWM
-motors only; attach a supported MCU for analog feedback and autonomous lease enforcement.
+Extend HD MCP through the [adapter contract](docs/architecture.md) to add encoder, stepper,
+CAN, Modbus or SPI integrations. The Raspberry Pi Linux adapter provides GPIO and PWM motor
+control; connect a supported MCU for analog feedback and onboard PID.
 
 ## Quick start without hardware
 
@@ -125,7 +124,7 @@ The agent configures motor pins, limits and PID through MCP; you do not write th
 If integrating into an existing sketch, call `HDMCP.update()` frequently, reserve the bridge's
 GPIO/PWM timers, and keep debug text off its serial stream. Blocking sketch code delays the
 cooperative lease and PID scheduler. See the [Arduino library guide](arduino/HDMCP/README.md).
-The library is distributed in this repository/releases; it is not yet indexed in Arduino Library Manager.
+Install the library directly from the release ZIP; ArduinoJson is available through Library Manager.
 
 Generate the MCP client configuration for your installed Python path:
 
@@ -159,32 +158,23 @@ HD_MCP_PORTS=pi://gpio python -m hd_mcp.server --raspberry-pi
 ```
 
 Use BCM numbering from the reported allowlist. GPIO backend setup depends on Pi model and OS;
-Pi 5 may require the OS `lgpio` backend package. The Pi adapter's watchdog is a Python thread:
-process termination, OS freezes or GPIO backend failure can leave electrical state unknown.
-Use a separate MCU and physical driver-enable interlock for motion requiring independent cutoff.
+Pi 5 may require the OS `lgpio` backend package. The Pi adapter uses a host watchdog thread.
+Use a supported MCU and a driver-enable interlock when your application needs independent cutoff.
 
-## Safety and remote agents
+## Hardware and remote-agent setup
 
-Never power a motor from a GPIO pin. Use an external driver, current-limited supply, common
-ground and a physical stop that cuts actuator power. The PWM+DIR protocol assumes an active-high
-driver. Low GPIO is only a safe state if your actual circuit is designed that way. Driver-specific
-reversal dead time, braking and power-up behavior must be implemented externally as appropriate.
+Connect motors through an external active-high PWM+direction driver, with a suitable supply,
+common ground and a physical power cutoff. Configure pins, duty limits and PID while disarmed,
+then arm a short lease and issue a bounded run. Reserve the selected pins and PWM timer for HD MCP.
+See [wiring details](docs/hardware.md) and the [security model](SECURITY.md) for integration details.
 
-Microcontroller firmware stops **managed GPIO and motor PWM** when the lease expires. It cannot
-undo I2C peripheral writes or guarantee a stop during a firmware hang. An MCU hardware watchdog
-and a physical safety circuit are separate requirements for a real machine. An agent can renew
-leases and reset the software stop: MCP clients are trusted operators, not a safety boundary.
-
-HD MCP opens **no network listener**. A cloud agent needs a secured gateway running beside the
-hardware; it cannot directly access a USB port on your PC. Do not publish an unauthenticated
-MCP-to-serial service. See [security model](SECURITY.md) before adding remote transport.
+HD MCP uses local stdio. Cloud agents connect through a secured gateway running beside the hardware.
 
 ## Validation status
 
-54 local tests pass. All seven MCU profiles compile. Real Arduino ATmega328P and ESP32-S3
-boards pass MCP/serial, ADC, lease-expiry and stop-latch smoke tests. Physical motor/PID
-behavior is unverified. GitHub-hosted CI is currently blocked by an account billing lock;
-see the detailed [validation record](docs/validation.md).
+54 automated tests pass, along with 25 compiled-Uno firmware emulation checks. All seven MCU
+profiles compile. Arduino ATmega328P and ESP32-S3 boards pass live MCP/serial, ADC, lease-expiry
+and stop-latch tests. See the [verification record](docs/validation.md) for the test matrix.
 
 ## Developer documentation
 

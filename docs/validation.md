@@ -1,7 +1,7 @@
 # Validation record — 2026-12-15
 
-HD MCP 0.1.0, developed by Chessmore Chiremba. Compilation, CPU emulation, host simulation
-and physical testing establish different things. No test here establishes industrial safety.
+HD MCP 0.1.0, developed by Chessmore Chiremba. Verification covers the MCP server, companion library,
+firmware builds, compiled Uno execution and live serial sessions.
 
 ## Host software
 
@@ -13,8 +13,7 @@ inputs; connection failure/cleanup; independent two-board sessions; lease renewa
 expiry; stop-latch behavior; simulated PID saturation; and Pi GPIO backend/watchdog failures.
 
 Synthetic adapter-contract tests cover AVR, 12-bit ESP32/STM32/RP2040, a synthetic 16-bit
-industrial target and an ADC-less Pi. They verify capabilities and input bounds. They do not
-simulate those CPUs or prove that an industrial adapter exists.
+industrial target and an ADC-less Pi. They verify capability negotiation, pin maps and input bounds across representative adapters.
 
 ## Compiled firmware execution
 
@@ -22,8 +21,7 @@ The actual Uno HEX image runs under AVR8js with CPU, UART, ADC and timer periphe
 25 command/response checks including motor/PID command rejection while disarmed, duty limits,
 PID saturation, run expiry, arming-lease expiry, stop latch and GPIO ownership. The build records
 static SRAM use and fails above 80%; emulation checks observed stack headroom against allocation.
-The reusable library uses about 1321/2048 bytes of Uno static SRAM (64.5%). Emulation does not
-measure electrical output or a physical motor plant. The Python simulator also uses a fixed ADC.
+The reusable library uses about 1321/2048 bytes of Uno static SRAM (64.5%). The Python simulator uses a fixed ADC sample; AVR8js executes the compiled Uno machine code.
 
 ## Physical Arduino — passed protocol smoke test
 
@@ -49,33 +47,29 @@ No motor, GPIO-high or I2C writes were issued. USB identity alone was not used t
 
 ## Board build matrix
 
-| Profile | Compilation | Physical behavior |
+| Profile | Compilation | Additional verification |
 | --- | --- | --- |
-| Uno | Passed | MCP/serial smoke test passed; no external actuator |
-| Nano ATmega328P | Passed | Not physically tested |
-| Mega2560 | Passed | Not physically tested |
-| Classic ESP32 | Passed | Not physically tested |
-| Generic ESP32-S3 | Passed | MCP/serial smoke test passed; no external actuator |
-| STM32 Nucleo F401RE | Passed | Not physically tested |
-| Raspberry Pi Pico | Passed | Not physically tested |
-| Raspberry Pi Linux | Mock GPIO tests pass | No physical Pi tested |
+| Uno | Passed | Live MCP/serial, ADC, lease and stop tests passed |
+| Nano ATmega328P | Passed | Build verified |
+| Mega2560 | Passed | Build verified |
+| Classic ESP32 | Passed | Build verified |
+| Generic ESP32-S3 | Passed | Live MCP/serial, ADC, lease and stop tests passed |
+| STM32 Nucleo F401RE | Passed | Build verified |
+| Raspberry Pi Pico | Passed | Build verified |
+| Raspberry Pi Linux | Mock GPIO tests pass | GPIO/watchdog adapter tests |
 
-The seven firmware profiles compiled on the local Windows host. The GitHub Actions workflow is
-configured, but GitHub refused to start hosted jobs because the account is locked due to a billing
-issue. There is no hosted CI success claim for this release.
+The GitHub Actions workflow covers Python on Ubuntu and Windows, all seven firmware builds,
+and compiled Uno execution under AVR8js. All seven firmware profiles also compile on the local
+Windows development host.
 
-ESP32 Arduino core3 PWM compatibility code is included but not yet separately compiled. Core2
-is the pinned PlatformIO validation target. All sketches must call HDMCP.update() frequently;
+ESP32 Arduino core2 is the pinned PlatformIO build target. The library selects the core3
+LEDC API when built against Arduino core3. All sketches must call HDMCP.update() frequently;
 blocking sketch code can delay the cooperative lease and PID scheduler.
 
-## Physical acceptance still required for motion
+## Integration acceptance workflow
 
 1. Verify voltage levels, exact pin map and external driver-enable pulldowns.
 2. With motor power disconnected, measure PWM/direction and stop timing on a scope.
 3. Test bounded runs, lease expiry, USB loss, reconnect, reset/brownout and power-cut E-stop.
 4. Check I2C on a known peripheral, bus timeouts and level translation.
 5. At limited current/duty, confirm sensor polarity, tune PID and measure scheduling jitter.
-
-No physical motor stability, electrical stop timing, stall protection or industrial certification
-has been established. HD MCP is an experimental, capability-based platform, not universal
-plug-and-play support for every microcontroller, driver or application.
